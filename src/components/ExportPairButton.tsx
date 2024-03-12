@@ -31,6 +31,7 @@ export const ExportPairButton: FC<ExportPairProps> = ({ pair }) => {
   const { isOpen, open, close } = useOpenClose()
   const [password, setPassword] = useState<string>()
   const [passwordConfirm, setPasswordConfirm] = useState<string>()
+  const [accountType, setAccountType] = useState<"sr25519" | "ed25519">("sr25519")
   const [error, setError] = useState<string>()
 
   const canExport = useMemo(() => {
@@ -41,8 +42,8 @@ export const ExportPairButton: FC<ExportPairProps> = ({ pair }) => {
     (e) => {
       try {
         e.preventDefault()
-        if (!pair || !password || !canExport) return
-        const json = getJsonFromPair(pair, password)
+        if (!pair || !password || !canExport || !accountType) return
+        const json = getJsonFromPair(pair, password, accountType)
         downloadJson(json, "account")
 
         close()
@@ -50,7 +51,7 @@ export const ExportPairButton: FC<ExportPairProps> = ({ pair }) => {
         setError((err as Error).message)
       }
     },
-    [pair, password, canExport, close]
+    [pair, password, canExport, accountType, close]
   )
 
   return (
@@ -63,6 +64,18 @@ export const ExportPairButton: FC<ExportPairProps> = ({ pair }) => {
       </button>
       <Modal isOpen={isOpen} title="Export as JSON" onClose={close}>
         <form className="space-y-4" onSubmit={handleSubmit}>
+          <div className="flex items-center justify-between gap-4">
+            <div className="whitespace-nowrap">Account type:</div>
+            <select
+              className="rounded-lg bg-grey-800 p-2 placeholder:text-grey-600"
+              name="accountType"
+              defaultValue={accountType}
+              onChange={(e) => setAccountType(e.target.value as "sr25519" | "ed25519")}
+            >
+              <option value="sr25519">sr25519</option>
+              <option value="ed25519">ed25519</option>
+            </select>
+          </div>
           <p>
             Input a strong password that will be used to protect the JSON file. We recommend a
             minimum of 12 characters to prevent the file from beeing hacked.
