@@ -24,3 +24,15 @@ We recommend using the tool on an air-gapped computer, or at least a computer th
 - Select the appropriate account index and address index.
 - Click the export button, and set a strong password to encrypt the json file
 - Import the json file in Talisman, and recover the funds (send all tokens to another account)
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`. New dependency releases must be at least three days old.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm build
+```
+
+Open `dist/offline.html` to test the standalone build, or run `pnpm dev` for local development.
