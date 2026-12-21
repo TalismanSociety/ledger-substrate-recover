@@ -71,7 +71,7 @@ export const ExportPairButton: FC<ExportPairProps> = ({ pair }) => {
             <input
               className={clsx(
                 "w-full rounded-lg bg-grey-800 p-2 placeholder:text-grey-600",
-                !password && "border border-alert-warn  "
+                !password && "border border-alert-warn"
               )}
               type="password"
               autoComplete="off"
@@ -83,7 +83,7 @@ export const ExportPairButton: FC<ExportPairProps> = ({ pair }) => {
                 "w-full rounded-lg bg-grey-800 p-2 placeholder:text-grey-600",
                 !!password &&
                   passwordConfirm !== password &&
-                  "border border-alert-warn text-alert-warn "
+                  "border border-alert-warn text-alert-warn"
               )}
               type="password"
               autoComplete="off"

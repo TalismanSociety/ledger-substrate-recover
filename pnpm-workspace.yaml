@@ -1,5 +1,3 @@
 minimumReleaseAge: 4320
 minimumReleaseAgeIgnoreMissingTime: false
 minimumReleaseAgeExcludePrune: true
-minimumReleaseAgeExclude:
-  - postcss@8.5.35
