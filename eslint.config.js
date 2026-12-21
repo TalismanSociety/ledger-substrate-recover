@@ -12,7 +12,7 @@ export default defineConfig({
     js.configs.recommended,
     tseslint.configs.recommended,
     react.configs.flat["jsx-runtime"],
-    reactHooks.configs["recommended-latest"],
+    reactHooks.configs.flat["recommended-latest"],
     jsxA11y.flatConfigs.recommended,
     prettier,
   ],
